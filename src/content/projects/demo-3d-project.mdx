@@ -1,0 +1,47 @@
+---
+title: Demo project with a 3D model
+summary: Placeholder project showing the interactive 3D viewer. Replace with a real build.
+date: 2026-12-08
+tags: [placeholder, cad, 3d]
+featured: true
+model:
+  src: /models/placeholder.glb
+  alt: A grey gear on a dark base plate with a blue shaft and a blue knot on top.
+  caption: Placeholder model. Drag to rotate, scroll to zoom.
+  autoRotate: true
+links:
+  repo: https://github.com/AToxicAlpaca
+---
+
+import ModelViewer from '../../components/ModelViewer';
+
+> **Placeholder.** This page exists to demo the layout. Replace the text and
+> the model with a real project, or delete this file.
+
+## Overview
+
+One or two paragraphs on what the project is and why you built it. What problem
+did it solve? What were the constraints (budget, time, materials, tolerances)?
+
+## Design
+
+Explain the key design decisions. The model at the top of this page comes from
+the `model` field in this file's frontmatter. Export your part or assembly from
+your CAD tool as **glTF binary (`.glb`)**, drop it in `public/models/`, and point
+`model.src` at it.
+
+## Inline models
+
+In an `.mdx` file you can also place extra viewers anywhere in the text:
+
+<ModelViewer
+  client:visible
+  src="/models/placeholder.glb"
+  alt="The same placeholder model, inline."
+  height="320px"
+  autoRotate={false}
+/>
+
+## Results
+
+What worked, what didn't, numbers if you have them, and what you'd do next.

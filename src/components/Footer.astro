@@ -1,0 +1,54 @@
+---
+import { SITE, SOCIALS } from '../consts';
+const year = new Date().getFullYear();
+---
+
+<footer class="site-footer">
+  <div>
+    <span>
+      © {year} {SITE.name}
+    </span>
+    <ul>
+      {SOCIALS.map((s) => (
+        <li>
+          <a href={s.href} rel="me noopener">
+            {s.label}
+          </a>
+        </li>
+      ))}
+      <li>
+        <a href="/rss.xml">RSS</a>
+      </li>
+    </ul>
+  </div>
+</footer>
+
+<style>
+  .site-footer {
+    border-top: 1px solid var(--border);
+    color: var(--muted);
+    font-size: 0.9rem;
+  }
+  div {
+    max-width: var(--max-width-wide);
+    margin: 0 auto;
+    padding: 1.5rem 1.25rem;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 1rem;
+  }
+  ul {
+    display: flex;
+    gap: 1rem;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+  a {
+    color: var(--muted);
+  }
+  a:hover {
+    color: var(--text);
+  }
+</style>

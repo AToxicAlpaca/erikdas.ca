@@ -1,0 +1,76 @@
+---
+import { render } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import FormattedDate from '../../components/FormattedDate.astro';
+import ModelViewer from '../../components/ModelViewer';
+import { getProjects } from '../../utils';
+
+export async function getStaticPaths() {
+  const projects = await getProjects();
+  return projects.map((project) => ({ params: { slug: project.id }, props: { project } }));
+}
+
+const { project } = Astro.props;
+const { title, summary, date, tags, links, model, cover } = project.data;
+const { Content } = await render(project);
+---
+
+<BaseLayout title={title} description={summary} image={cover}>
+  <article>
+    <header class="prose">
+      <p class="muted">
+        <a href="/projects/">← Projects</a>
+      </p>
+      <h1>{title}</h1>
+      <p class="lead">{summary}</p>
+      <p class="muted meta">
+        <FormattedDate date={date} />
+        {links.repo && <a href={links.repo}>Source</a>}
+        {links.demo && <a href={links.demo}>Live demo</a>}
+        {links.writeup && <a href={links.writeup}>Write-up</a>}
+      </p>
+      {tags.length > 0 && (
+        <ul class="tags">
+          {tags.map((t) => (
+            <li>{t}</li>
+          ))}
+        </ul>
+      )}
+    </header>
+
+    {model && (
+      <div class="model">
+        <ModelViewer
+          client:visible
+          src={model.src}
+          alt={model.alt}
+          caption={model.caption}
+          autoRotate={model.autoRotate}
+          camera={model.camera}
+          background={model.background}
+        />
+      </div>
+    )}
+
+    <div class="prose">
+      <Content />
+    </div>
+  </article>
+</BaseLayout>
+
+<style>
+  .lead {
+    font-size: 1.2rem;
+    margin: 0;
+  }
+  .meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
+    font-size: 0.9rem;
+  }
+  .model {
+    max-width: var(--max-width-wide);
+    margin: 0 auto;
+  }
+</style>

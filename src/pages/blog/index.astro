@@ -1,0 +1,17 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PostList from '../../components/PostList.astro';
+import { getPosts } from '../../utils';
+
+const posts = await getPosts();
+---
+
+<BaseLayout title="Blog" description="Notes, build logs, and write-ups.">
+  <div class="prose">
+    <h1>Blog</h1>
+    <p class="muted">
+      Notes, build logs, and write-ups. <a href="/rss.xml">RSS feed</a>
+    </p>
+    <PostList posts={posts} />
+  </div>
+</BaseLayout>
