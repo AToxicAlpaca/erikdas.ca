@@ -7,8 +7,7 @@ tags: [meta]
 
 > **Placeholder.** This is a sample post so the blog isn't empty.
 
-This site is built with [Astro](https://astro.build) and hosted on Cloudflare
-Pages. Posts are plain Markdown files in `src/content/blog/`.
+This site is built with [Astro](https://astro.build) and hosted on Cloudflare. Posts are plain Markdown files in `src/content/blog/`.
 
 ## Formatting works as you'd expect
 

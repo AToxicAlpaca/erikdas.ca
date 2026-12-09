@@ -4,7 +4,8 @@ Guidance for AI assistants editing this repo (Erik's portfolio, https://erikdas.
 
 ## Stack
 
-- Astro 7, static output (`output: 'static'`), deployed by Cloudflare Pages from `main` (`npm run build` → `dist/`).
+- Astro 7, static output (`output: 'static'`), deployed by Cloudflare Workers Builds from `main` (`npm run build` → `dist/`, then `wrangler deploy`
+  serves `dist/` as static assets per `wrangler.jsonc`).
 - Content: Astro content collections with the `glob` loader. Schemas in `src/content.config.ts` (Zod from `astro/zod`).
 - `.astro` components for everything static. React is used **only** for interactive islands (currently the 3D viewer).
 - 3D: `src/components/ModelViewer.tsx` (React Three Fiber + drei). Plain CSS with variables, no Tailwind.
@@ -48,4 +49,4 @@ scripts/make-placeholder-model.mjs   regenerates public/models/placeholder.glb
 - Placeholder content is marked `TODO(Erik)` or "Placeholder". Never invent facts about Erik (jobs, schools, dates,
   results); ask, or leave a clearly marked placeholder.
 - Before opening a PR run `npm run build` and `npm run check` (both must pass) and `npm run format`.
-- Work on a branch and open a PR; Cloudflare Pages builds a preview for each PR. Don't push to `main` directly.
+- Work on a branch and open a PR; Cloudflare Workers preview builds give each PR a preview URL. Don't push to `main` directly.

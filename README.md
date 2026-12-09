@@ -1,7 +1,7 @@
 # erikdas.ca
 
 Personal engineering portfolio and blog for Erik Das, built with [Astro](https://astro.build) and deployed to
-Cloudflare Pages. Interactive 3D models use React Three Fiber.
+Cloudflare Workers (static assets). Interactive 3D models use React Three Fiber.
 
 > Most of the content is still **placeholder**. Search for `TODO(Erik)` and "Placeholder" to find what to replace.
 
@@ -95,22 +95,29 @@ import ModelViewer from '../../components/ModelViewer';
 `client:visible` means the 3D code (three.js, ~1 MB) only downloads when the viewer scrolls into view, so pages
 without models stay fast.
 
-## Deploy on Cloudflare Pages
+## Deploy on Cloudflare Workers
 
-One-time setup (in the Cloudflare dashboard):
+The site is static. Cloudflare Workers serves the built `dist/` folder as static assets, configured in
+`wrangler.jsonc` (no server code).
 
-1. **Workers & Pages → Create → Pages → Connect to Git**, and pick `AToxicAlpaca/erikdas.ca`.
-2. Build settings:
-   - Framework preset: **Astro**
+One-time setup in the Cloudflare dashboard:
+
+1. **Workers & Pages → Create → Import a repository**, and pick `AToxicAlpaca/erikdas.ca`. (Don't use a template:
+   that creates a new repo.)
+2. Settings:
+   - Project name: `erikdas-ca` (must match `name` in `wrangler.jsonc`)
    - Build command: `npm run build`
-   - Build output directory: `dist`
+   - Deploy command: `npx wrangler deploy`
+   - Preview command: `npx wrangler preview` (the default)
    - Production branch: `main`
-   - Node version comes from `.nvmrc` (22). If needed, set env var `NODE_VERSION=22`.
-3. Save and deploy. You'll get a `*.pages.dev` URL.
-4. In the Pages project, **Custom domains → Set up a custom domain**: add `erikdas.ca` (and `www.erikdas.ca` if you
+   - Turn on **preview builds** so each pull request gets its own preview URL.
+3. Deploy. You'll get a `*.workers.dev` URL.
+4. In the Worker, **Settings → Domains & Routes → Add → Custom domain**: add `erikdas.ca` (and `www.erikdas.ca` if you
    want). Since DNS is already on Cloudflare, it creates the records for you.
 
-After that, every push to `main` redeploys the site, and every pull request gets its own preview URL.
+After that, every push to `main` redeploys the site.
+
+To deploy by hand from your machine instead: `npx wrangler login`, then `npm run deploy`.
 
 ## Editing with Claude
 
