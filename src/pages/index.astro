@@ -1,0 +1,80 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import ProjectCard from '../components/ProjectCard.astro';
+import PostList from '../components/PostList.astro';
+import { SITE } from '../consts';
+import { getPosts, getProjects } from '../utils';
+
+const projects = await getProjects();
+const featured = projects.filter((p) => p.data.featured);
+const shownProjects = (featured.length ? featured : projects).slice(0, 4);
+const posts = (await getPosts()).slice(0, 3);
+---
+
+<BaseLayout>
+  <section class="hero">
+    <h1>Hi, I'm {SITE.name.split(' ')[0]}.</h1>
+    <p class="lead">{SITE.tagline}</p>
+    <p class="muted">
+      <!-- TODO(Erik): replace with a 1 to 2 sentence intro. -->
+      This is placeholder intro text. Swap it for a short line about what you build, what you're studying or working on,
+      and what you're looking for.
+    </p>
+    <p class="cta">
+      <a class="button" href="/projects/">
+        See my projects
+      </a>
+      <a href="/about/">More about me →</a>
+    </p>
+  </section>
+
+  <div class="section-title">
+    <h2>{featured.length ? 'Featured projects' : 'Projects'}</h2>
+    <a href="/projects/">All projects →</a>
+  </div>
+  <div class="grid">
+    {shownProjects.map((project) => (
+      <ProjectCard project={project} />
+    ))}
+  </div>
+
+  {posts.length > 0 && (
+    <>
+      <div class="section-title">
+        <h2>Recent writing</h2>
+        <a href="/blog/">All posts →</a>
+      </div>
+      <PostList posts={posts} />
+    </>
+  )}
+</BaseLayout>
+
+<style>
+  .hero {
+    max-width: var(--max-width);
+    padding: 2rem 0 1rem;
+  }
+  .lead {
+    font-size: 1.25rem;
+    margin: 0 0 0.5rem;
+  }
+  .cta {
+    display: flex;
+    align-items: center;
+    gap: 1.25rem;
+    margin-top: 1.5rem;
+  }
+  .button {
+    background: var(--accent);
+    color: var(--accent-contrast);
+    padding: 0.6rem 1.1rem;
+    border-radius: 999px;
+    text-decoration: none;
+    font-weight: 600;
+  }
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 1.25rem;
+  }
+</style>

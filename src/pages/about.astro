@@ -1,0 +1,50 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { SITE, SOCIALS } from '../consts';
+---
+
+<BaseLayout title="About" description={`About ${SITE.name}`}>
+  <article class="prose">
+    <h1>About</h1>
+    <p class="placeholder-note">Placeholder content. Replace this page with your bio, resume highlights, and skills.</p>
+
+    <!-- TODO(Erik): your bio -->
+    <p>
+      I'm {SITE.name}, an engineer based in {SITE.location}. Write a few short paragraphs here: what you studied, what
+      you've built, what you're curious about, and what kind of work you want next.
+    </p>
+
+    <h2>Experience</h2>
+    <!-- TODO(Erik): roles, internships, teams, competitions -->
+    <ul>
+      <li>
+        <strong>Role</strong>, Company (Year to Year). One line on what you did.
+      </li>
+      <li>
+        <strong>Role</strong>, Team or club (Year to Year). One line on what you did.
+      </li>
+    </ul>
+
+    <h2>Skills</h2>
+    <!-- TODO(Erik): tools, languages, CAD, fabrication, etc. -->
+    <ul class="tags">
+      <li>CAD</li>
+      <li>Python</li>
+      <li>C/C++</li>
+      <li>Prototyping</li>
+    </ul>
+
+    <h2>Get in touch</h2>
+    <ul>
+      {SOCIALS.map((s) => (
+        <li>
+          <a href={s.href} rel="me noopener">
+            {s.label}
+          </a>
+        </li>
+      ))}
+    </ul>
+    <!-- To link a resume: put resume.pdf in /public and uncomment the line below. -->
+    <!-- <p><a href="/resume.pdf">Download my resume (PDF)</a></p> -->
+  </article>
+</BaseLayout>
