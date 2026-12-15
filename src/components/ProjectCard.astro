@@ -1,90 +1,91 @@
 ---
 import type { CollectionEntry } from 'astro:content';
-import FormattedDate from './FormattedDate.astro';
+import { Image } from 'astro:assets';
 
 interface Props {
   project: CollectionEntry<'projects'>;
 }
 const { project } = Astro.props;
-const { title, summary, date, tags, cover, coverAlt, model } = project.data;
+const { title, summary, context, period, cover, coverAlt, model, stats } = project.data;
+// No photo yet: show the project's headline figure instead.
+const headline =
+  stats[0] ?? (period ? { value: period.endsWith('present') ? 'In progress' : period, label: period } : undefined);
 ---
 
 <article class="card">
   <a href={`/projects/${project.id}/`}>
     {cover ? (
-      <img src={cover} alt={coverAlt ?? ''} loading="lazy" />
+      <Image src={cover} alt={coverAlt ?? ''} widths={[480, 768]} sizes="(max-width: 700px) 100vw, 50vw" />
     ) : (
       <div class="cover-fallback" aria-hidden="true">
-        {model ? '3D' : title.slice(0, 1)}
+        {headline && (
+          <p>
+            <span class="display">{headline.value}</span>
+            {headline.label && <span class="fallback-label">{headline.label}</span>}
+          </p>
+        )}
       </div>
     )}
     <div class="body">
-      <h3>{title}</h3>
-      <p class="muted">{summary}</p>
-      <p class="meta muted">
-        <FormattedDate date={date} />
-        {model && <span> · Interactive 3D</span>}
-      </p>
-      {tags.length > 0 && (
-        <ul class="tags">
-          {tags.map((t) => (
-            <li>{t}</li>
-          ))}
-        </ul>
-      )}
+      <h2 class="display">{title}</h2>
+      <p>{summary}</p>
+      <p class="meta muted">{[context, period, model && 'Interactive 3D'].filter(Boolean).join(', ')}</p>
     </div>
   </a>
 </article>
 
 <style>
-  .card {
-    border: 1px solid var(--border);
-    border-radius: var(--radius);
-    background: var(--surface);
-    overflow: hidden;
-    transition:
-      transform 0.15s ease,
-      border-color 0.15s ease;
-  }
-  .card:hover {
-    transform: translateY(-2px);
-    border-color: var(--accent);
-  }
   a {
     color: inherit;
     text-decoration: none;
     display: block;
-    height: 100%;
   }
-  img,
+  a :global(img),
   .cover-fallback {
     width: 100%;
-    aspect-ratio: 16 / 9;
+    aspect-ratio: 4 / 3;
     object-fit: cover;
-    border-radius: 0;
+    object-position: 50% 30%;
     display: block;
   }
   .cover-fallback {
-    display: grid;
-    place-items: center;
-    font-size: 2.5rem;
-    font-weight: 700;
+    display: flex;
+    align-items: flex-end;
+    padding: 1.25rem;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    overflow: hidden;
+  }
+  .cover-fallback .display {
+    display: block;
+    font-size: clamp(3rem, 7vw, 5rem);
+    line-height: 0.9;
+    color: var(--text);
+  }
+  .fallback-label {
+    display: block;
+    margin-top: 0.5rem;
     color: var(--muted);
-    background: linear-gradient(135deg, var(--bg), var(--border));
   }
   .body {
-    padding: 1rem 1.1rem 1.2rem;
+    padding: 1.25rem 0 0;
   }
-  h3 {
-    margin: 0 0 0.35rem;
-    font-size: 1.15rem;
+  h2 {
+    margin: 0 0 0.5rem;
+    font-size: clamp(1.75rem, 3vw, 2.25rem);
+    transition: opacity 0.2s ease;
+  }
+  a:hover h2 {
+    text-decoration: underline;
+    text-decoration-thickness: 2px;
+    text-underline-offset: 0.15em;
   }
   p {
     margin: 0;
-    font-size: 0.95rem;
+    color: color-mix(in srgb, var(--text) 85%, var(--bg));
   }
   .meta {
-    margin-top: 0.6rem;
-    font-size: 0.85rem;
+    margin-top: 0.75rem;
+    font-size: 0.9rem;
   }
 </style>

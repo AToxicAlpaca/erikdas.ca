@@ -1,80 +1,356 @@
 ---
+import { Image } from 'astro:assets';
 import BaseLayout from '../layouts/BaseLayout.astro';
-import ProjectCard from '../components/ProjectCard.astro';
-import PostList from '../components/PostList.astro';
-import { SITE } from '../consts';
-import { getPosts, getProjects } from '../utils';
+import ExperienceList from '../components/ExperienceList.astro';
+import { SITE, SOCIALS } from '../consts';
+import { EXPERIENCE } from '../data/resume';
+import { getProjects } from '../utils';
+import launchTrail from '../assets/photos/launch-trail.jpg';
+import teamAward from '../assets/photos/team-award.jpg';
+import airframePrep from '../assets/photos/airframe-prep.jpg';
 
 const projects = await getProjects();
 const featured = projects.filter((p) => p.data.featured);
-const shownProjects = (featured.length ? featured : projects).slice(0, 4);
-const posts = (await getPosts()).slice(0, 3);
+const shown = featured.length ? featured : projects;
+// The first featured project with a photo gets the big split panel; the rest go in the list.
+const spotlight = shown.find((p) => p.data.cover);
+const rest = shown.filter((p) => p !== spotlight);
+const linkedin = SOCIALS.find((s) => s.label === 'LinkedIn');
 ---
 
-<BaseLayout>
+<BaseLayout bleed>
+  <!-- Cover: one photo, the name, one line. -->
   <section class="hero">
-    <h1>Hi, I'm {SITE.name.split(' ')[0]}.</h1>
-    <p class="lead">{SITE.tagline}</p>
-    <p class="muted">
-      <!-- TODO(Erik): replace with a 1 to 2 sentence intro. -->
-      This is placeholder intro text. Swap it for a short line about what you build, what you're studying or working on,
-      and what you're looking for.
-    </p>
-    <p class="cta">
-      <a class="button" href="/projects/">
-        See my projects
-      </a>
-      <a href="/about/">More about me →</a>
+    <Image
+      class="hero-img"
+      src={launchTrail}
+      alt="A rocket's exhaust trail climbing into a blue sky with white clouds."
+      loading="eager"
+      fetchpriority="high"
+    />
+    <div class="hero-copy">
+      <h1 class="hero-name">
+        <span>Erik</span>
+        <span>Das</span>
+      </h1>
+      <p class="lead">{SITE.tagline}</p>
+      <p class="actions">
+        <a class="button" href="/projects/">
+          See projects
+        </a>
+        <a class="button" href="#experience">
+          Experience
+        </a>
+      </p>
+    </div>
+  </section>
+
+  <!-- Arbalest Rocketry: full-bleed photo panel. -->
+  <section class="panel">
+    <Image
+      class="panel-img"
+      src={teamAward}
+      alt="The Arbalest Rocketry team holding a York University banner and a trophy at the Launch Canada 2026 awards."
+      widths={[640, 1086]}
+      sizes="100vw"
+    />
+    <div class="panel-copy">
+      <h2 class="display panel-title">Arbalest Rocketry</h2>
+      <p class="lead">
+        As president, I lead a 65-member team building York University’s first liquid-fuelled rocket, a methanol/LOX
+        engine, for Launch Canada 2027.
+      </p>
+      <p class="actions">
+        <a class="button" href="#experience">
+          What I do there
+        </a>
+      </p>
+    </div>
+  </section>
+
+  {spotlight && spotlight.data.cover && (
+    <section class="split">
+      <div class="split-media">
+        <Image
+          src={spotlight.data.cover}
+          alt={spotlight.data.coverAlt ?? ''}
+          widths={[480, 768]}
+          sizes="(max-width: 800px) 100vw, 50vw"
+        />
+      </div>
+      <div class="split-copy">
+        {spotlight.data.context && <p class="muted">{spotlight.data.context}</p>}
+        <h2 class="display panel-title">{spotlight.data.title}</h2>
+        <p>{spotlight.data.summary}</p>
+        {spotlight.data.stats.length > 0 && (
+          <dl class="stats">
+            {spotlight.data.stats.map((s) => (
+              <div>
+                <dt>{s.label}</dt>
+                <dd class="display">{s.value}</dd>
+              </div>
+            ))}
+          </dl>
+        )}
+        <p class="actions">
+          <a class="button" href={`/projects/${spotlight.id}/`}>
+            Read about {spotlight.data.title}
+          </a>
+        </p>
+      </div>
+    </section>
+  )}
+
+  {rest.length > 0 && (
+    <section class="block" aria-labelledby="more-projects">
+      <h2 id="more-projects">More projects</h2>
+      <ul class="project-rows">
+        {rest.map((p) => (
+          <li>
+            <a href={`/projects/${p.id}/`}>
+              <span class="row-title display">{p.data.title}</span>
+              <span class="row-summary">{p.data.summary}</span>
+              <span class="row-meta muted">{[p.data.context, p.data.period].filter(Boolean).join(', ')}</span>
+            </a>
+          </li>
+        ))}
+      </ul>
+      <p>
+        <a class="button" href="/projects/">
+          All projects
+        </a>
+      </p>
+    </section>
+  )}
+
+  <section class="block" id="experience" aria-labelledby="experience-title">
+    <h2 id="experience-title">Experience</h2>
+    <ExperienceList items={EXPERIENCE} />
+    <p>
+      <a href="/about/">Education, skills and certifications</a>
     </p>
   </section>
 
-  <div class="section-title">
-    <h2>{featured.length ? 'Featured projects' : 'Projects'}</h2>
-    <a href="/projects/">All projects →</a>
-  </div>
-  <div class="grid">
-    {shownProjects.map((project) => (
-      <ProjectCard project={project} />
-    ))}
-  </div>
-
-  {posts.length > 0 && (
-    <>
-      <div class="section-title">
-        <h2>Recent writing</h2>
-        <a href="/blog/">All posts →</a>
-      </div>
-      <PostList posts={posts} />
-    </>
-  )}
+  <section class="split split--reverse">
+    <div class="split-media">
+      <Image
+        src={airframePrep}
+        alt="Erik leaning over a navy and white rocket airframe on a work table at the launch site."
+        widths={[480, 768]}
+        sizes="(max-width: 800px) 100vw, 50vw"
+      />
+    </div>
+    <div class="split-copy">
+      <h2 class="display panel-title">Summer 2027 co-op</h2>
+      <p>
+        I’m looking for a mechanical or aerospace co-op for Summer 2027. If your team designs, builds or flies hardware,
+        I’d like to hear from you.
+      </p>
+      {linkedin && (
+        <p class="actions">
+          <a class="button" href={linkedin.href} rel="me noopener">
+            Message me on LinkedIn
+          </a>
+        </p>
+      )}
+    </div>
+  </section>
 </BaseLayout>
 
 <style>
+  /* ---------- Cover ---------- */
   .hero {
-    max-width: var(--max-width);
-    padding: 2rem 0 1rem;
-  }
-  .lead {
-    font-size: 1.25rem;
-    margin: 0 0 0.5rem;
-  }
-  .cta {
+    position: relative;
+    min-height: 100svh;
     display: flex;
-    align-items: center;
-    gap: 1.25rem;
-    margin-top: 1.5rem;
+    align-items: flex-end;
+    overflow: hidden;
   }
-  .button {
-    background: var(--accent);
-    color: var(--accent-contrast);
-    padding: 0.6rem 1.1rem;
-    border-radius: 999px;
-    text-decoration: none;
-    font-weight: 600;
+  .hero-img,
+  .panel-img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
   }
-  .grid {
+  .hero-img {
+    object-position: 45% 50%;
+  }
+  .hero::after,
+  .panel::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background:
+      linear-gradient(to top, rgb(0 0 0 / 0.92) 0%, rgb(0 0 0 / 0.35) 45%, rgb(0 0 0 / 0.1) 70%, rgb(0 0 0 / 0.5) 100%),
+      linear-gradient(to right, rgb(0 0 0 / 0.55), rgb(0 0 0 / 0) 60%);
+  }
+  .hero-copy,
+  .panel-copy {
+    position: relative;
+    z-index: 1;
+    padding: 0 var(--gutter) clamp(3rem, 9vh, 6rem);
+  }
+  .hero-name {
+    font-size: clamp(5rem, 19vw, 15rem);
+    line-height: 0.82;
+    letter-spacing: -0.005em;
+    margin: 0 0 1.5rem;
+  }
+  .hero-name span {
+    display: block;
+    animation: rise 0.9s cubic-bezier(0.2, 0.7, 0.1, 1) both;
+  }
+  .hero-name span + span {
+    animation-delay: 0.08s;
+  }
+  .hero .lead {
+    margin: 0;
+    animation: fade 0.9s 0.35s ease both;
+  }
+  .hero .actions {
+    animation: fade 0.9s 0.5s ease both;
+  }
+  @keyframes rise {
+    from {
+      transform: translateY(0.35em);
+      opacity: 0;
+    }
+  }
+  @keyframes fade {
+    from {
+      opacity: 0;
+    }
+  }
+
+  .actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
+    margin: 2rem 0 0;
+  }
+
+  /* ---------- Full-bleed photo panel ---------- */
+  .panel {
+    position: relative;
+    min-height: 90svh;
+    display: flex;
+    align-items: flex-end;
+    overflow: hidden;
+  }
+  .panel-title {
+    font-size: clamp(2.75rem, 7vw, 5.5rem);
+    margin: 0 0 1rem;
+  }
+  .panel .lead {
+    margin: 0;
+    max-width: 46ch;
+  }
+
+  /* ---------- Split: photo on one half, copy on the other ---------- */
+  .split {
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
-    gap: 1.25rem;
+    grid-template-columns: 1fr 1fr;
+    min-height: 90svh;
+  }
+  .split-media {
+    position: relative;
+    min-height: 60svh;
+  }
+  .split-media :global(img) {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  .split-copy {
+    align-self: center;
+    padding: clamp(3rem, 8vw, 7rem) var(--gutter);
+    max-width: 40rem;
+  }
+  .split-copy > p {
+    max-width: 52ch;
+  }
+  .split--reverse .split-media {
+    order: 2;
+  }
+  .stats {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.5rem 2rem;
+    margin: 2rem 0 0;
+  }
+  .stats div {
+    border-top: 1px solid var(--border);
+    padding-top: 0.75rem;
+  }
+  .stats dt {
+    color: var(--muted);
+    font-size: 0.9rem;
+  }
+  .stats dd {
+    margin: 0.2rem 0 0;
+    font-size: clamp(2rem, 4vw, 2.75rem);
+  }
+
+  /* ---------- Text blocks ---------- */
+  .block {
+    padding: clamp(4rem, 10vw, 8rem) var(--gutter);
+    max-width: calc(var(--max-width-wide) + 2 * var(--gutter));
+  }
+  .block > h2 {
+    font-family: var(--font-display);
+    text-transform: uppercase;
+    font-size: clamp(2.5rem, 6vw, 4.5rem);
+    line-height: 0.95;
+    margin: 0 0 2.5rem;
+  }
+  .project-rows {
+    list-style: none;
+    margin: 0 0 2.5rem;
+    padding: 0;
+  }
+  .project-rows a {
+    display: grid;
+    grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+    gap: 0.5rem 2.5rem;
+    padding: 2rem 0;
+    border-top: 1px solid var(--border);
+    text-decoration: none;
+  }
+  .project-rows li:last-child a {
+    border-bottom: 1px solid var(--border);
+  }
+  .row-title {
+    font-size: clamp(1.9rem, 4vw, 3rem);
+    grid-row: span 2;
+    transition: transform 0.25s ease;
+  }
+  .project-rows a:hover .row-title {
+    transform: translateX(0.4rem);
+  }
+  .row-summary {
+    color: color-mix(in srgb, var(--text) 85%, var(--bg));
+  }
+  .row-meta {
+    font-size: 0.9rem;
+  }
+
+  @media (max-width: 800px) {
+    .split {
+      grid-template-columns: 1fr;
+      min-height: 0;
+    }
+    .split--reverse .split-media {
+      order: 0;
+    }
+    .project-rows a {
+      grid-template-columns: 1fr;
+    }
+    .row-title {
+      grid-row: auto;
+    }
   }
 </style>

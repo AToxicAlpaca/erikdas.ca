@@ -9,9 +9,11 @@ interface Props {
   title?: string;
   description?: string;
   image?: string;
+  /** Full-bleed page: content runs edge to edge and under the header (home, project pages). */
+  bleed?: boolean;
 }
 
-const { title, description = SITE.description, image } = Astro.props;
+const { title, description = SITE.description, image, bleed = false } = Astro.props;
 const fullTitle = title ? `${title} · ${SITE.name}` : SITE.title;
 const canonical = new URL(Astro.url.pathname, Astro.site);
 const ogImage = image ? new URL(image, Astro.site).toString() : undefined;
@@ -23,6 +25,7 @@ const ogImage = image ? new URL(image, Astro.site).toString() : undefined;
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="theme-color" content="#000000" />
     <link rel="sitemap" href="/sitemap-index.xml" />
     <link rel="alternate" type="application/rss+xml" title={`${SITE.name} blog`} href="/rss.xml" />
     <link rel="canonical" href={canonical} />
@@ -38,7 +41,7 @@ const ogImage = image ? new URL(image, Astro.site).toString() : undefined;
   </head>
   <body>
     <Header />
-    <main>
+    <main class={bleed ? 'bleed' : 'contained'}>
       <slot />
     </main>
     <Footer />
