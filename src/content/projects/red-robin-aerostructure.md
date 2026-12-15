@@ -18,17 +18,17 @@ gallery:
     alt: The Arbalest Rocketry team holding a York University banner and a trophy at the Launch Canada 2026 awards.
     caption: The team at the Launch Canada 2026 awards.
   - src: ../../assets/photos/airframe-prep.jpg
-    alt: Erik leaning over a navy and white rocket airframe on a work table at the launch site.
-    caption: Airframe prep at the launch site.
+    alt: Erik leaning over Red Robin's navy and white airframe on a work table at the launch site.
+    caption: Prepping Red Robin’s airframe at Launch Canada.
   - src: ../../assets/photos/team-carrying-rocket.jpg
-    alt: Four team members in hard hats and safety vests carrying a rocket to a pickup truck.
-    caption: Moving a rocket at the launch site.
+    alt: Four team members in hard hats and safety vests carrying Red Robin to a pickup truck.
+    caption: Carrying Red Robin at the launch site.
   - src: ../../assets/photos/launch-site-selfie.jpg
     alt: Erik in a hard hat and high-visibility vest at a gravel launch site, with two teammates behind him.
     caption: On the range at Launch Canada.
 ---
 
-<!-- TODO(Erik): confirm which rocket appears in the gallery photos, and add CAD renders or a .glb of the airframe if you have one. -->
+<!-- TODO(Erik): add a .glb of the airframe for the 3D viewer (model field above). -->
 
 Red Robin was Arbalest Rocketry’s entry for Launch Canada 2026: a 10 ft rocket on a solid motor. As Aerostructures
 Lead I was responsible for its airframe.

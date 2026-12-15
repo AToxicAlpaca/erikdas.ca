@@ -16,8 +16,7 @@ export const SOCIALS: { label: string; href: string }[] = [
   { label: 'LinkedIn', href: 'https://www.linkedin.com/in/erik-das-a86345365' },
   { label: 'Arbalest Rocketry', href: 'https://www.arbalestrocketry.ca/' },
   { label: 'GitHub', href: 'https://github.com/AToxicAlpaca' },
-  // TODO(Erik): add an email link once you pick the public address, e.g.
-  // { label: 'Email', href: 'mailto:you@example.com' },
+  { label: 'Email', href: 'mailto:erik2007das@gmail.com' },
 ];
 
 // Top navigation.
