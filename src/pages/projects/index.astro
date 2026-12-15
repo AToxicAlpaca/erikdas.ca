@@ -6,9 +6,9 @@ import { getProjects } from '../../utils';
 const projects = await getProjects();
 ---
 
-<BaseLayout title="Projects" description="Engineering projects and builds.">
+<BaseLayout title="Projects" description="Rockets, aerostructures and launch hardware designed and built by Erik Das.">
   <h1>Projects</h1>
-  <p class="muted">Things I've designed, built, and broken along the way.</p>
+  <p class="lead muted">Rockets, airframes and launch hardware I’ve designed, built and flown.</p>
   <div class="grid">
     {projects.map((project) => (
       <ProjectCard project={project} />
@@ -17,10 +17,13 @@ const projects = await getProjects();
 </BaseLayout>
 
 <style>
+  .lead {
+    margin: 0;
+  }
   .grid {
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
-    gap: 1.25rem;
-    margin-top: 2rem;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 420px), 1fr));
+    gap: 3.5rem 2.5rem;
+    margin-top: 3.5rem;
   }
 </style>

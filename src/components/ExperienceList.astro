@@ -1,0 +1,104 @@
+---
+// Resume-style list: dates in the left column, organisation and roles on the right.
+import type { Experience } from '../data/resume';
+
+interface Props {
+  items: Experience[];
+  /** Hide the bullet points (compact view). */
+  compact?: boolean;
+}
+const { items, compact = false } = Astro.props;
+---
+
+<ol class="xp">
+  {items.map((item) => (
+    <li>
+      <p class="period">{item.period}</p>
+      <div>
+        <h3>
+          {item.href ? <a href={item.href}>{item.org}</a> : item.org}
+          <span class="place">{item.place}</span>
+        </h3>
+        {item.roles.map((role) => (
+          <div class="role">
+            <p class="role-title">
+              {role.title}
+              {item.roles.length > 1 && <span class="muted"> {role.period}</span>}
+            </p>
+            {!compact && (
+              <ul>
+                {role.points.map((pt) => (
+                  <li>{pt}</li>
+                ))}
+              </ul>
+            )}
+          </div>
+        ))}
+      </div>
+    </li>
+  ))}
+</ol>
+
+<style>
+  .xp {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+  .xp > li {
+    display: grid;
+    grid-template-columns: 12rem 1fr;
+    gap: 0.5rem 2.5rem;
+    padding: 2rem 0;
+    border-top: 1px solid var(--border);
+  }
+  .period {
+    margin: 0.2rem 0 0;
+    color: var(--muted);
+    font-size: 0.95rem;
+  }
+  h3 {
+    margin: 0;
+    font-family: var(--font-display);
+    font-weight: 600;
+    font-size: clamp(1.6rem, 3vw, 2.1rem);
+    text-transform: uppercase;
+    line-height: 1;
+  }
+  h3 a {
+    text-decoration: none;
+  }
+  h3 a:hover {
+    text-decoration: underline;
+  }
+  .place {
+    display: block;
+    margin-top: 0.4rem;
+    font-family: var(--font-sans);
+    font-size: 0.95rem;
+    font-weight: 400;
+    text-transform: none;
+    color: var(--muted);
+  }
+  .role {
+    margin-top: 1.25rem;
+    max-width: 70ch;
+  }
+  .role-title {
+    margin: 0;
+    font-weight: 600;
+  }
+  ul {
+    margin: 0.5rem 0 0;
+    padding-left: 1.1rem;
+  }
+  ul li {
+    margin: 0.35rem 0;
+    color: color-mix(in srgb, var(--text) 85%, var(--bg));
+  }
+  @media (max-width: 720px) {
+    .xp > li {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

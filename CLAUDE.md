@@ -7,6 +7,8 @@ Guidance for AI assistants editing this repo (Erik's portfolio, https://erikdas.
 - Astro 7, static output (`output: 'static'`), deployed by Cloudflare Workers Builds from `main` (`npm run build` → `dist/`, then `wrangler deploy`
   serves `dist/` as static assets per `wrangler.jsonc`).
 - Content: Astro content collections with the `glob` loader. Schemas in `src/content.config.ts` (Zod from `astro/zod`).
+- Design: dark, SpaceX-style. Full-bleed photo cover on the home page, Barlow / Barlow Condensed (self-hosted via
+  `@fontsource`), uppercase condensed display type for names and titles only. Tokens in `src/styles/global.css`.
 - `.astro` components for everything static. React is used **only** for interactive islands (currently the 3D viewer).
 - 3D: `src/components/ModelViewer.tsx` (React Three Fiber + drei). Plain CSS with variables, no Tailwind.
 
@@ -18,7 +20,9 @@ src/
   content.config.ts      collection schemas: blog, projects
   content/blog/          posts (.md / .mdx); file name = URL slug
   content/projects/      projects (.md / .mdx); file name = URL slug
-  components/            Header, Footer, ProjectCard, PostList, FormattedDate, ModelViewer.tsx
+  data/resume.ts         experience, education, skills, certifications, awards (home + About pages)
+  assets/photos/         photos, optimized by astro:assets at build (strip EXIF/GPS before adding)
+  components/            Header, Footer, ProjectCard, ExperienceList, PostList, FormattedDate, ModelViewer.tsx
   layouts/BaseLayout.astro  <head>/SEO, header, footer; every page uses it
   pages/                 routes: index, about, projects/, blog/, rss.xml, 404
   styles/global.css      design tokens (CSS variables) + shared classes
@@ -32,8 +36,12 @@ scripts/make-placeholder-model.mjs   regenerates public/models/placeholder.glb
 
 - **New post**: add `src/content/blog/<slug>.md` with `title`, `description`, `pubDate` (YYYY-MM-DD), optional `tags`,
   `updatedDate`, `draft`.
-- **New project**: add `src/content/projects/<slug>.md` with `title`, `summary`, `date`, optional `tags`, `featured`,
-  `cover`, `coverAlt`, `links {repo, demo, writeup}`, `model {src, alt, caption, autoRotate, camera, background}`.
+- **New project**: add `src/content/projects/<slug>.md` with `title`, `summary`, `date`, optional `context`, `period`,
+  `tags`, `featured`, `cover` (relative path to `src/assets/photos/...`), `coverAlt`, `stats [{value, label}]`,
+  `gallery [{src, alt, caption}]`, `links {repo, demo, writeup}`, `model {src, alt, caption, autoRotate, camera, background}`.
+- **Experience / skills**: edit `src/data/resume.ts`.
+- **Photos**: put them in `src/assets/photos/` with EXIF stripped (phone photos carry GPS) and use `<Image>` from
+  `astro:assets`, never `public/`.
   Use `.mdx` only when the body needs components (e.g. an inline `<ModelViewer client:visible ... />`).
 - **3D model**: put the `.glb` in `public/models/`, reference as `/models/<file>.glb`. Always give a meaningful `alt`.
 - **Site details / links**: `src/consts.ts`. **Restyle**: CSS variables at the top of `src/styles/global.css`.

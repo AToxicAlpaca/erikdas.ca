@@ -30,9 +30,7 @@ const year = new Date().getFullYear();
     font-size: 0.9rem;
   }
   div {
-    max-width: var(--max-width-wide);
-    margin: 0 auto;
-    padding: 1.5rem 1.25rem;
+    padding: 2rem var(--gutter);
     display: flex;
     flex-wrap: wrap;
     justify-content: space-between;
@@ -40,13 +38,15 @@ const year = new Date().getFullYear();
   }
   ul {
     display: flex;
-    gap: 1rem;
+    flex-wrap: wrap;
+    gap: 0.5rem 1.5rem;
     list-style: none;
     margin: 0;
     padding: 0;
   }
   a {
     color: var(--muted);
+    text-decoration: none;
   }
   a:hover {
     color: var(--text);

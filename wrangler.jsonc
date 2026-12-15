@@ -10,4 +10,7 @@
     // Serve dist/404.html with a 404 status for unknown paths.
     "not_found_handling": "404-page",
   },
+  // Required by `wrangler preview`, which Workers Builds runs for pull request previews.
+  // Empty means previews use the same settings as production.
+  "previews": {},
 }
