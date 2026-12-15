@@ -6,8 +6,8 @@ import { SITE, SOCIALS } from '../consts';
 import { EXPERIENCE } from '../data/resume';
 import { getProjects } from '../utils';
 import launchTrail from '../assets/photos/launch-trail.jpg';
-import teamAward from '../assets/photos/team-award.jpg';
-import airframePrep from '../assets/photos/airframe-prep.jpg';
+import teamPresentation from '../assets/photos/team-presentation.jpg';
+import machineShop from '../assets/photos/machine-shop-lathe.jpg';
 
 const projects = await getProjects();
 const featured = projects.filter((p) => p.data.featured);
@@ -49,9 +49,9 @@ const linkedin = SOCIALS.find((s) => s.label === 'LinkedIn');
   <section class="panel">
     <Image
       class="panel-img"
-      src={teamAward}
-      alt="The Arbalest Rocketry team holding a York University banner and a trophy at the Launch Canada 2026 awards."
-      widths={[640, 1086]}
+      src={teamPresentation}
+      alt="Erik presenting Arbalest Rocketry's team structure to a room of students, with a red rocket standing beside the screen."
+      widths={[768, 1280, 2000]}
       sizes="100vw"
     />
     <div class="panel-copy">
@@ -134,9 +134,9 @@ const linkedin = SOCIALS.find((s) => s.label === 'LinkedIn');
   <section class="split split--reverse">
     <div class="split-media">
       <Image
-        src={airframePrep}
-        alt="Erik leaning over Red Robin's navy and white airframe on a work table at the launch site."
-        widths={[480, 768]}
+        src={machineShop}
+        alt="Erik in safety glasses turning an aluminium part on a manual lathe in a machine shop."
+        widths={[600, 1000, 1500]}
         sizes="(max-width: 800px) 100vw, 50vw"
       />
     </div>
@@ -176,6 +176,9 @@ const linkedin = SOCIALS.find((s) => s.label === 'LinkedIn');
   }
   .hero-img {
     object-position: 45% 50%;
+  }
+  .panel-img {
+    object-position: 62% 35%;
   }
   .hero::after,
   .panel::after {
